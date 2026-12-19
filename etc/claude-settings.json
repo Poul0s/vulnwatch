@@ -1,0 +1,105 @@
+{
+  "permissions": {
+    "defaultMode": "dontAsk",
+    "disableBypassPermissionsMode": "disable",
+    "allow": [
+      "Read(//var/lib/vulnwatch/run/**)",
+      "Read(//etc/**)",
+      "Read(//usr/share/doc/**)",
+      "Read(//var/lib/dpkg/status)",
+      "WebSearch",
+      "WebFetch(domain:security-tracker.debian.org)",
+      "WebFetch(domain:www.debian.org)",
+      "WebFetch(domain:lists.debian.org)",
+      "WebFetch(domain:bugs.debian.org)",
+      "WebFetch(domain:nvd.nist.gov)",
+      "WebFetch(domain:www.cve.org)",
+      "WebFetch(domain:www.cisa.gov)",
+      "WebFetch(domain:osv.dev)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:www.openwall.com)",
+      "WebFetch(domain:ubuntu.com)",
+      "WebFetch(domain:access.redhat.com)",
+      "Bash(dpkg -l *)",
+      "Bash(dpkg -s *)",
+      "Bash(dpkg -L *)",
+      "Bash(dpkg -S *)",
+      "Bash(dpkg-query *)",
+      "Bash(apt-cache policy *)",
+      "Bash(apt-cache show *)",
+      "Bash(apt-cache rdepends *)",
+      "Bash(zgrep *)",
+      "Bash(zcat *)",
+      "Bash(systemctl is-active *)",
+      "Bash(systemctl is-enabled *)",
+      "Bash(uname *)"
+    ],
+    "deny": [
+      "Read(//proc/**)",
+      "Read(//sys/**)",
+      "Read(//root/**)",
+      "Read(//home/**)",
+      "Read(//var/lib/vulnwatch/home/**)",
+      "Read(//var/lib/vulnwatch/snap/**)",
+      "Read(//etc/vulnwatch/claude.env)",
+      "Read(//etc/vulnwatch/discord.env)",
+      "Read(//etc/shadow*)",
+      "Read(//etc/gshadow*)",
+      "Read(//etc/ssh/ssh_host_*_key)",
+      "Edit(//**)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Bash(nc *)",
+      "Bash(ncat *)",
+      "Bash(socat *)",
+      "Bash(ssh *)",
+      "Bash(scp *)",
+      "Bash(python *)",
+      "Bash(python3 *)",
+      "Bash(perl *)",
+      "Bash(ruby *)",
+      "Bash(node *)",
+      "Bash(bash *)",
+      "Bash(sh *)",
+      "Bash(env *)",
+      "Bash(printenv *)",
+      "Bash(sudo *)",
+      "Bash(su *)",
+      "Bash(apt *)",
+      "Bash(apt-get *)",
+      "Bash(dpkg -i *)",
+      "Bash(dpkg --install *)",
+      "Bash(systemctl start *)",
+      "Bash(systemctl stop *)",
+      "Bash(systemctl restart *)",
+      "Bash(crontab *)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "autoAllowBashIfSandboxed": false,
+    "network": {
+      "allowedDomains": []
+    },
+    "filesystem": {
+      "denyRead": [
+        "/var/lib/vulnwatch/home",
+        "/var/lib/vulnwatch/snap",
+        "/etc/vulnwatch/claude.env",
+        "/etc/vulnwatch/discord.env"
+      ]
+    },
+    "credentials": {
+      "envVars": [
+        { "name": "CLAUDE_CODE_OAUTH_TOKEN", "mode": "deny" },
+        { "name": "ANTHROPIC_API_KEY", "mode": "deny" }
+      ]
+    }
+  },
+  "autoMemoryEnabled": false,
+  "env": {
+    "DISABLE_AUTOUPDATER": "1"
+  }
+}

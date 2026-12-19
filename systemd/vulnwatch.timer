@@ -1,0 +1,10 @@
+[Unit]
+Description=VulnWatch - déclenchement quotidien
+
+[Timer]
+OnCalendar=*-*-* 06:17:00
+RandomizedDelaySec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,52 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["summary", "projects", "not_reviewed"],
+  "properties": {
+    "summary": { "type": "string", "description": "3 à 5 phrases (≤ 1000 caractères)" },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["project_id", "verdict", "issues", "resolved_previous_ids"],
+        "properties": {
+          "project_id": { "type": "string" },
+          "verdict": { "type": "string", "enum": ["sain", "à_corriger", "critique"] },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["title", "severity", "category", "location", "detail", "fix"],
+              "properties": {
+                "previous_id": { "type": "string" },
+                "title": { "type": "string" },
+                "severity": { "type": "string", "enum": ["critique", "haute", "moyenne", "faible", "info"] },
+                "category": { "type": "string", "enum": ["injection", "exécution_de_code", "fichiers", "authentification", "autorisation", "csrf_xss", "configuration", "secret", "dépendance", "téléversement", "ssrf", "autre"] },
+                "location": { "type": "string", "description": "fichier:ligne relatif au projet" },
+                "detail": { "type": "string" },
+                "attack_scenario": { "type": "string" },
+                "fix": { "type": "string" }
+              }
+            }
+          },
+          "resolved_previous_ids": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "deterministic_notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "note"],
+        "properties": {
+          "ref": { "type": "string", "description": "Dn" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "not_reviewed": { "type": "array", "items": { "type": "string" } }
+  }
+}

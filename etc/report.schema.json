@@ -1,0 +1,87 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["overall_status", "summary", "findings", "other_issues", "exploitation_assessment", "cache_updates", "queued"],
+  "properties": {
+    "overall_status": { "type": "string", "enum": ["ok", "attention", "critique"] },
+    "summary": { "type": "string", "description": "3 à 6 phrases en français, l'essentiel d'abord (≤ 1200 caractères)" },
+    "findings": {
+      "type": "array",
+      "description": "Vulnérabilités nouvelles/changées + KEV/critiques encore ouvertes (dimanche : + hautes ouvertes)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "package", "severity", "is_new", "how_it_works", "fix", "exploited_here"],
+        "properties": {
+          "id": { "type": "string", "description": "CVE-AAAA-NNNN, TEMP-…, ou DSA/DLA si pas de CVE" },
+          "aliases": { "type": "array", "items": { "type": "string" }, "description": "Autres CVE et DSA/DLA regroupés" },
+          "package": { "type": "string" },
+          "installed_version": { "type": "string" },
+          "fixed_version": { "type": "string", "description": "Version corrigée Debian ou 'aucune'" },
+          "severity": { "type": "string", "enum": ["critique", "haute", "moyenne", "faible", "info"] },
+          "is_new": { "type": "boolean" },
+          "kev": { "type": "boolean" },
+          "epss": { "type": "number", "description": "Score EPSS 0..1 si connu" },
+          "exposure": { "type": "string", "description": "Le composant est-il utilisé/exposé ici ? (≤ 300 caractères)" },
+          "how_it_works": { "type": "string", "description": "Fonctionnement de la faille (≤ 600 caractères)" },
+          "fix": { "type": "string", "description": "Commandes de correction + redémarrage nécessaire (≤ 400 caractères)" },
+          "exploited_here": { "type": "string", "enum": ["indices_forts", "indices_faibles", "aucun_indice", "non_verifiable"] },
+          "exploitation_evidence": { "type": "string", "description": "Indice précis du digest ou raison (≤ 400 caractères)" },
+          "sources": { "type": "array", "items": { "type": "string" }, "description": "URLs consultées (≤ 3)" }
+        }
+      }
+    },
+    "other_issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "severity", "detail"],
+        "properties": {
+          "title": { "type": "string" },
+          "severity": { "type": "string", "enum": ["critique", "haute", "moyenne", "faible", "info"] },
+          "detail": { "type": "string", "description": "≤ 300 caractères" },
+          "fix": { "type": "string", "description": "≤ 250 caractères" }
+        }
+      }
+    },
+    "exploitation_assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verdict", "details"],
+      "properties": {
+        "verdict": { "type": "string", "enum": ["indices_forts", "indices_faibles", "aucun_indice", "non_verifiable"] },
+        "details": { "type": "string", "description": "≤ 700 caractères" }
+      }
+    },
+    "prompt_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["performed", "verdict", "details"],
+      "properties": {
+        "performed": { "type": "boolean" },
+        "verdict": { "type": "string", "enum": ["sain", "suspect", "compromis", "non_fait"] },
+        "details": { "type": "string", "description": "≤ 700 caractères" }
+      }
+    },
+    "cache_updates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "summary_fr", "status"],
+        "properties": {
+          "key": { "type": "string", "description": "Id CVE/TEMP ou clé sw:… de software_to_check" },
+          "package": { "type": "string" },
+          "severity": { "type": "string", "enum": ["critique", "haute", "moyenne", "faible", "info"] },
+          "kev": { "type": "boolean" },
+          "summary_fr": { "type": "string", "description": "1 à 2 phrases (≤ 400 caractères)" },
+          "fix": { "type": "string", "description": "≤ 250 caractères" },
+          "dsa": { "type": "string", "description": "DSA/DLA associé si connu" },
+          "status": { "type": "string", "enum": ["ouverte", "corrigee", "non_applicable", "pas_de_correctif"] }
+        }
+      }
+    },
+    "queued": { "type": "array", "items": { "type": "string" } }
+  }
+}
